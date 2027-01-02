@@ -2,7 +2,7 @@
 
 I build software from problems I see first-hand in Indonesian schools — teachers preparing lesson documents late at night, treasurers racing report deadlines, and parents who just want to know their child arrived at school.
 
-The source code of these products is in private repositories, because they are applications I sell or run for clients. This page shows what each product does, the technology behind it, and where it is live — without the code.
+The source code of these products is in private repositories, because they are applications I sell or run for clients. This page shows what each product does, the technology behind it, and where it is live — without the code. The one exception is the AI Output Evaluation Workbench at the end of this page, which is public open-source.
 
 ## GuruBantu.ai — live
 
@@ -26,55 +26,67 @@ A multi-school web application for Indonesian madrasah (Islamic school) BOS fund
 
 ## SAMA Online — live platform, private code
 
-> A mother opens her phone this morning and knows right away: her child has arrived at school, and this month's tuition is paid.
+> A mother opens her phone this morning and knows right away: her child has arrived at school, and the tuition invoice is already there.
 
-The main school platform that replaced the school's previous JIBAS system — an all-in-one school management system for Indonesian schools and madrasahs, covering students, teachers, attendance, tuition billing, and online admissions (PPDB) in one web dashboard. Its standout feature is automatic timetable generation powered by a Google OR-Tools CP-SAT solver that respects teacher availability, subject constraints, and comfort rules. A companion mobile API powers parent and teacher apps with attendance, payment, and push-notification features, plus face-recognition attendance sync.
+The main school platform that replaced the school's previous JIBAS system — an all-in-one school management system built as a modular monolith.
 - **Technology:** PHP, MySQL, Alpine.js, Python (OR-Tools CP-SAT solver), Docker
-- **Key features:** role-based access (admin, principal, treasurer, teacher), PPDB online admissions, tuition billing and arrears, automatic timetable generation, mobile API with push notifications
-- **Status:** live platform in daily school use; companion app on Google Play (see SAMA Online App below)
+- **Key features:** role-based access (admin, principal, treasurer, teacher), PPDB online admissions, student billing with automatic late fees, automatic lesson timetabling with CP-SAT, academic reports, WhatsApp notifications
+- **Status:** live at https://sim.mtsraudlatulhuda.sch.id — live deployment at MTs Raudlatul Huda, on the school's own domain, in daily school use; companion app on Google Play (see SAMA-Online Android App below)
 - **Code:** private product repository
 
-## SIMAS Sekolah (SAMA Online — Pengeluaran) — private product
+## Aplikasi Pengeluaran (SIMAS Sekolah) — live, private code
 
-> A teacher proposes a budget, the principal approves it, the treasurer disburses it — and every rupiah is tracked through to its receipt.
+> A teacher proposes a budget, the principal approves it, the treasurer disburses it — and every rupiah leaves a trace.
 
-A school budget and spending management web app that digitizes the full approval workflow: teachers submit budget proposals (RAB), the principal approves, revises, or rejects them, and the treasurer disburses funds. Teachers then record actual spending with uploaded receipts, while income from tuition, BOS grants, and committees is tracked in one place.
+A school budget and spending management web app that digitizes the full approval workflow: teachers submit budget proposals, the principal reviews and approves them, and the treasurer disburses funds with receipt uploads and a complete audit trail.
 - **Technology:** custom PHP MVC framework, MySQL, Docker
-- **Key features:** role-based dashboards, per-item approval, receipt uploads, audit trail, Excel-ready CSV reports
-- **Status:** private product repository
+- **Key features:** role-based dashboards, per-item approval, receipt uploads, audit trail, Excel-ready reports, activity and account management
+- **Status:** live at https://pengeluaran.samaonline.my.id/
+- **Code:** private product repository
 
-## SAMA Online App — live on Google Play, private code
-A Flutter school companion app with two roles in one build: parents track daily and per-subject attendance, tuition bills and payment receipts, and receive realtime push notifications — with multiple children switchable on one device. Teachers create teaching sessions and record class attendance from their phone, including an offline queue that syncs when the network returns.
+## SAMA-Online Android App — live on Google Play, private code
+
+A Flutter school companion app with two roles in one build: parents track daily and per-subject attendance, grades, billing, and pick-up announcements; teachers see their schedules, confirm their class is in session, and message parents directly.
 - **Technology:** Flutter/Dart, PHP backend API, Firebase Cloud Messaging
-- **Key features:** parent and teacher roles, multi-child accounts, offline attendance queue with auto-sync, server-driven forced updates
+- **Key features:** parent and teacher roles, multi-child accounts, offline attendance queue with automatic sync, PDF billing invoices, push notifications
 - **Status:** live on Google Play as [SAMA-Online by Mulaqi Labs](https://play.google.com/store/apps/details?id=com.mulaqilabs.samaonline.app) (100+ downloads)
 - **Code:** private product repository
 
 ## FaceAttend — private product
 
-> A student just looks at the camera at the gate; attendance is recorded, and their parents know they have arrived.
+> Roll call by hand takes ten minutes. A camera at the gate takes none.
 
-An on-premise AI face-attendance system for schools, powered by InsightFace ArcFace recognition with adaptive learning that improves accuracy over time. It enrolls students and staff, recognizes multiple faces at once, applies check-in/check-out schedule windows, and syncs reliably to the school information system with automatic retry queues — biometric data stays on the school's own server.
-- **Technology:** FastAPI, InsightFace, PostgreSQL, Docker, vanilla HTML/JavaScript frontend
-- **Key features:** multi-face recognition, adaptive learning, schedule windows, two-way sync with retry queue, offline license activation, backup/restore
-- **Status:** private product repository
-
-## ROHUD Connect — live on Google Play, private code (legacy)
-The earlier parent companion app, originally integrated with the JIBAS school information system: parents sign in with their child's student ID and a PIN to follow daily attendance, tuition bills and payment history, and school announcements, with instant push notifications. Since SAMA Online was completed, everything has moved to SAMA Online (with the SAMA Online App for parents and teachers), so ROHUD Connect is the legacy path.
-- **Technology:** React Native, PHP API, MySQL, Firebase Cloud Messaging
-- **Key features:** attendance and billing monitoring, announcement board, push notifications, offline cache
-- **Status:** live on Google Play as [ROHUD Connect by Mulaqi Labs](https://play.google.com/store/apps/details?id=com.mulaqilabs.rohudconnect) (100+ downloads); legacy path, superseded by SAMA Online
+An on-premise AI face-attendance system: a gate camera detects faces in real time, recognizes students and staff against a local embedding database, and writes attendance directly into the school platform. It runs entirely on the school's own network — no cloud API, so it keeps working when the internet does not.
+- **Technology:** Python, FastAPI, InsightFace (SCRFD + ArcFace), OpenCV, Docker
+- **Key features:** real-time multi-face recognition, 512-dimension embeddings, live dashboard, attendance write-back, WhatsApp notification to parents
+- **Status:** private product, on-premise deployment (no public link)
 - **Code:** private product repository
 
-## Ar-Ridwan Tour CMS — live website, private code
+## Ar-Ridwan Tour — live
 
-> A pilgrim chooses an Umrah package, registers, and pays in installments from their phone — while the travel team sees documents and departure schedules in one place.
+> A travel agency's website and its back office in one place — bookings, content, and reports.
 
-A Next.js website and back office for an Indonesian Umrah travel agency: public package pages with live seat availability, online pilgrim registration, and WhatsApp calls to action. The admin panel manages packages, pilgrims, installment payments with verification, document checklists, printable invoices, gallery, testimonials, and company profile content. A separate agent role lets sales agents register their own pilgrims while only seeing their own records.
-- **Technology:** Next.js, TypeScript, Prisma, MySQL, NextAuth
-- **Key features:** package and seat management, pilgrim CRM, installment payment verification, document checklists, agent portal, SEO with JSON-LD and sitemap
+A production website and admin system for an Umrah travel agency: public landing pages with tour packages, a booking form with WhatsApp handoff, and a full back office for content, bookings, and reports.
+- **Technology:** Next.js, TypeScript, MySQL, Docker, Cloudinary, Gemini API
+- **Key features:** public site with tour packages and articles, booking form, admin back office, AI-assisted article writing, Excel report export
 - **Status:** live at https://arridwantour.com
 - **Code:** private product repository
+
+## ROHUD Connect — live on Google Play, private code
+
+The same kind of app as SAMA-Online, built exclusively for one school: MTs Raudlatul Huda. Parents and teachers at the school use it to follow attendance, announcements, and school information from their phones.
+- **Technology:** React Native, PHP/MySQL backend
+- **Key features:** parent and teacher accounts, attendance and school information for MTs Raudlatul Huda
+- **Status:** live on Google Play as [ROHUD Connect by Mulaqi Labs](https://play.google.com/store/apps/details?id=com.mulaqilabs.rohudconnect) (100+ downloads)
+- **Code:** private product repository
+
+## AI Output Evaluation Workbench — public open-source
+
+Unlike the private products above, this one's code is public: an open-source workbench for evaluating AI output quality, so AI-generated results can be checked systematically instead of by eyeballing them.
+- **Technology:** Python standard library + vanilla JavaScript, Docker
+- **Key features:** structured evaluation of AI outputs, 74 passing automated tests
+- **Status:** public open-source (MIT) at https://github.com/backbone99/ai-output-evaluation-workbench
+- **Code:** public repository
 
 ---
 
